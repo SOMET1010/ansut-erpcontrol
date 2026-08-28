@@ -273,12 +273,86 @@
         }
         
         .filter-item select,
-        .filter-item input {
+        .filter-item input,
+        .filter-item textarea {
             width: 100%;
             padding: 0.5rem 0.75rem;
             border: 1px solid var(--gray-medium);
             border-radius: 6px;
             font-size: 0.875rem;
+            font-family: inherit;
+        }
+
+        .filter-item textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .filter-item label .required {
+            color: var(--danger);
+            margin-left: 0.15rem;
+        }
+
+        .form-section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--ansut-blue);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gray-medium);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--gray-light);
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--ansut-orange);
+        }
+
+        .fiche-preview {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--ansut-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .fiche-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .fiche-preview-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ansut-blue);
+        }
+
+        .fiche-preview-code {
+            font-size: 0.875rem;
+            color: #666;
         }
         
         .filters-actions {
@@ -1067,6 +1141,9 @@
         </button>
         <button class="nav-tab" onclick="showTab(&#39;ia&#39;)">
             <i class="fas fa-robot"></i> IA &amp; Prédictions
+        </button>
+        <button class="nav-tab" onclick="showTab(&#39;ficheprojet&#39;)">
+            <i class="fas fa-id-card"></i> Fiche Projet
         </button>
     </nav>
     
@@ -2981,8 +3058,174 @@
                 </table>
             </div>
         </div>
+
+        <!-- TAB 5: FICHE PROJET (GABARIT) -->
+        <div id="tab-ficheprojet" class="tab-content">
+            <h2 class="section-title">
+                <i class="fas fa-id-card"></i>
+                Gabarit Fiche Projet
+            </h2>
+
+            <div class="fiche-preview">
+                <div class="fiche-preview-header">
+                    <div>
+                        <div class="fiche-preview-title" id="previewNom">Nouveau Projet</div>
+                        <div class="fiche-preview-code" id="previewCode">Code projet : —</div>
+                    </div>
+                    <span class="badge-projet" id="previewStatut">Planifié</span>
+                </div>
+            </div>
+
+            <form id="formFicheProjet" onsubmit="return saveFicheProjet(event)">
+                <div class="filters-panel">
+                    <div class="form-section-title"><i class="fas fa-info-circle"></i> Identification du Projet</div>
+                    <div class="filters-grid">
+                        <div class="filter-item">
+                            <label for="fpCode">Code Projet <span class="required">*</span></label>
+                            <input type="text" id="fpCode" placeholder="ex: GID-2025-001" required oninput="updateFichePreview()">
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpNom">Nom du Projet <span class="required">*</span></label>
+                            <input type="text" id="fpNom" placeholder="ex: Gouvernance et Inclusion Digitale" required oninput="updateFichePreview()">
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpDirection">Direction / Département Porteur</label>
+                            <select id="fpDirection">
+                                <option value="">Sélectionner...</option>
+                                <option value="DSI">Direction des Systèmes d'Information</option>
+                                <option value="DAF">Direction Administrative et Financière</option>
+                                <option value="DT">Direction Technique</option>
+                                <option value="DJ">Direction Juridique</option>
+                                <option value="DG">Direction Générale</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpChefProjet">Chef de Projet</label>
+                            <input type="text" id="fpChefProjet" placeholder="Nom et prénom">
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpStatut">Statut du Projet</label>
+                            <select id="fpStatut" onchange="updateFichePreview()">
+                                <option value="Planifié">Planifié</option>
+                                <option value="En cours">En cours</option>
+                                <option value="Suspendu">Suspendu</option>
+                                <option value="Clôturé">Clôturé</option>
+                                <option value="Annulé">Annulé</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpPriorite">Priorité</label>
+                            <select id="fpPriorite">
+                                <option value="Haute">Haute</option>
+                                <option value="Moyenne" selected>Moyenne</option>
+                                <option value="Basse">Basse</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filters-panel">
+                    <div class="form-section-title"><i class="fas fa-coins"></i> Planification &amp; Budget</div>
+                    <div class="filters-grid">
+                        <div class="filter-item">
+                            <label for="fpDateDebut">Date de Début</label>
+                            <input type="date" id="fpDateDebut">
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpDateFin">Date de Fin Prévue</label>
+                            <input type="date" id="fpDateFin">
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpBudget">Budget Alloué (XOF)</label>
+                            <input type="number" id="fpBudget" min="0" step="1" placeholder="ex: 500000000">
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpFournisseur">Fournisseur Principal</label>
+                            <select id="fpFournisseur">
+                                <option value="">Sélectionner...</option>
+                                <option>KANVOO SA</option>
+                                <option>BOX AFRICA</option>
+                                <option>RENAISSANCE TP</option>
+                                <option>QUALICOM-CI</option>
+                                <option>KAYDAN TECHNOLOGY</option>
+                                <option>VISION SERVICES</option>
+                                <option>K-AGENCY CONSEIL</option>
+                                <option>PREMIUM TECHNOLOGIE</option>
+                                <option>JFR-SYSTEMS</option>
+                                <option>CFAO MOBILITY</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpReference">Référence Marché / Contrat</label>
+                            <input type="text" id="fpReference" placeholder="ex: MARCHE-2025-014">
+                        </div>
+                    </div>
+                    <div class="filter-item">
+                        <label for="fpDescription">Description / Objectifs du Projet</label>
+                        <textarea id="fpDescription" placeholder="Décrire le contexte, les objectifs et les livrables attendus du projet..."></textarea>
+                    </div>
+                </div>
+
+                <div class="conf-card info" style="margin-bottom: 1.5rem;">
+                    <h3><i class="fas fa-shield-alt"></i> Volet Conformité</h3>
+                    <div class="filters-grid">
+                        <div class="filter-item">
+                            <label for="fpConformite">Statut de Conformité</label>
+                            <select id="fpConformite" onchange="updateConformiteScore()">
+                                <option value="conforme">🟢 Conforme</option>
+                                <option value="verifier" selected>🟡 À Vérifier</option>
+                                <option value="non-conforme">🔴 Non Conforme</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpTauxPhysique">Taux d'Exécution Physique (%)</label>
+                            <input type="number" id="fpTauxPhysique" min="0" max="100" value="0">
+                        </div>
+                        <div class="filter-item">
+                            <label for="fpTauxFinancier">Taux d'Exécution Financière (%)</label>
+                            <input type="number" id="fpTauxFinancier" min="0" max="100" value="0">
+                        </div>
+                    </div>
+
+                    <label style="display: block; font-size: 0.875rem; font-weight: 600; color: var(--ansut-blue); margin-bottom: 0.5rem;">
+                        Pièces Justificatives Fournies
+                    </label>
+                    <div class="checklist-grid">
+                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Demande d'Achat (DA)</label>
+                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Bon de Commande (BC)</label>
+                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Contrat / Marché signé</label>
+                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> PV de Réception</label>
+                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Facture</label>
+                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Justificatif de Paiement</label>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill high" id="conformiteProgressFill" style="width: 0%; background: var(--gray-medium);">0%</div>
+                    </div>
+
+                    <div class="filter-item" style="margin-top: 1rem;">
+                        <label for="fpObservations">Observations / Non-Conformités Relevées</label>
+                        <textarea id="fpObservations" placeholder="Signaler ici tout écart, pièce manquante ou anomalie constatée..."></textarea>
+                    </div>
+                </div>
+
+                <div class="filters-actions">
+                    <button type="button" class="btn btn-light" onclick="resetFicheProjet()">
+                        <i class="fas fa-redo"></i> Réinitialiser
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="alert('Export PDF de la fiche projet...')">
+                        <i class="fas fa-file-pdf"></i> Exporter PDF
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Enregistrer la Fiche
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
-    
+
     <footer>
         <div style="max-width: 1400px; margin: 0 auto;">
             <p style="font-size: 1.125rem; margin-bottom: 0.5rem;"><strong>ANSUT</strong> - Agence Nationale du Service Universel des Télécommunications-TIC</p>
@@ -3201,7 +3444,48 @@
             document.getElementById('chatInput').value = question;
             sendMessage();
         }
-        
+
+        // --- Fiche Projet (gabarit) ---
+        function updateFichePreview() {
+            const code = document.getElementById('fpCode').value.trim();
+            const nom = document.getElementById('fpNom').value.trim();
+            const statut = document.getElementById('fpStatut').value;
+
+            document.getElementById('previewNom').textContent = nom || 'Nouveau Projet';
+            document.getElementById('previewCode').textContent = 'Code projet : ' + (code || '—');
+            document.getElementById('previewStatut').textContent = statut;
+        }
+
+        function updateConformiteScore() {
+            const checkboxes = document.querySelectorAll('#tab-ficheprojet .checklist-item input[type="checkbox"]');
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const score = Math.round((checked / checkboxes.length) * 100);
+
+            const fill = document.getElementById('conformiteProgressFill');
+            fill.style.width = score + '%';
+            fill.textContent = score + '%';
+            fill.className = 'progress-fill ' + (score >= 80 ? 'high' : score >= 40 ? 'medium' : 'low');
+            fill.style.background = score >= 80 ? 'var(--success)' : score >= 40 ? 'var(--warning)' : 'var(--danger)';
+        }
+
+        function resetFicheProjet() {
+            document.getElementById('formFicheProjet').reset();
+            updateFichePreview();
+            updateConformiteScore();
+        }
+
+        function saveFicheProjet(event) {
+            event.preventDefault();
+            const code = document.getElementById('fpCode').value.trim();
+            const nom = document.getElementById('fpNom').value.trim();
+            if (!code || !nom) {
+                alert('Veuillez renseigner au minimum le code et le nom du projet.');
+                return false;
+            }
+            alert('Fiche Projet "' + nom + '" (' + code + ') enregistrée avec succès.');
+            return false;
+        }
+
         function getAIResponse(message) {
             const msg = message.toLowerCase();
             
