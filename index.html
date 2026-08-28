@@ -1,0 +1,3448 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://www.genspark.ai/api/files/s/sr5ATkBi -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script src="chrome-extension://fgddmllnllkalaagkghckoinaemmogpe/src/scripts/content/location-spoofing.js"></script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard ERP ANSUT 2025 - Analyse Transactionnelle &amp; Conformité</title>
+    <script src="./index_files/chart.umd.min.js.téléchargement"></script>
+    <link rel="stylesheet" href="./index_files/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --ansut-orange: #F47920;
+            --ansut-blue: #005CAA;
+            --ansut-orange-light: #FF9A56;
+            --ansut-blue-light: #2E7DBF;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+            --gray-light: #F5F5F5;
+            --gray-medium: #E0E0E0;
+            --gray-dark: #333333;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--gray-light);
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--ansut-orange) 0%, var(--ansut-blue) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-ansut {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-spiral {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .header-title h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .header-title p {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .header-date {
+            font-size: 0.875rem;
+        }
+        
+        .nav-tabs {
+            background: var(--ansut-blue);
+            display: flex;
+            gap: 0;
+            position: sticky;
+            top: 84px;
+            z-index: 999;
+            overflow-x: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            color: white;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(244, 121, 32, 0.2);
+        }
+        
+        .nav-tab.active {
+            background: var(--ansut-orange);
+            border-bottom-color: white;
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--ansut-orange);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ansut-orange), var(--ansut-orange-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .kpi-label {
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ansut-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-detail {
+            font-size: 0.875rem;
+            color: #888;
+        }
+        
+        .kpi-card.alert {
+            border-left-color: var(--danger);
+        }
+        
+        .kpi-card.alert .kpi-value {
+            color: var(--danger);
+        }
+        
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--ansut-blue);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--ansut-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        
+        .filters-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-item label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--ansut-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .filter-item select,
+        .filter-item input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--gray-medium);
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+        
+        .filters-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ansut-orange), var(--ansut-orange-light));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(244, 121, 32, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--ansut-blue);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--ansut-blue-light);
+        }
+        
+        .btn-light {
+            background: white;
+            color: var(--ansut-blue);
+            border: 1px solid var(--ansut-blue);
+        }
+        
+        .timeline-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-month {
+            margin-bottom: 2rem;
+        }
+        
+        .month-header {
+            background: linear-gradient(135deg, var(--ansut-orange), var(--ansut-orange-light));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .month-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .month-stats {
+            font-size: 0.875rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .timeline-item {
+            background: white;
+            border-left: 4px solid var(--ansut-orange);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            margin-left: 2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateX(4px);
+        }
+        
+        .timeline-item.paid {
+            border-left-color: var(--success);
+            background: #f0fff4;
+        }
+        
+        .timeline-item.pending {
+            border-left-color: var(--warning);
+            background: #fffbeb;
+        }
+        
+        .timeline-item.late {
+            border-left-color: var(--danger);
+            background: #fef2f2;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .item-bc {
+            font-weight: 700;
+            color: var(--ansut-blue);
+            font-size: 1.125rem;
+        }
+        
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .item-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+        }
+        
+        .item-footer {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+        
+        .badge-projet {
+            background: var(--ansut-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+        }
+        
+        .table-wrapper {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        .table-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid var(--gray-medium);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-icon {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid var(--gray-medium);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+        
+        .btn-icon:hover {
+            background: var(--gray-light);
+            border-color: var(--ansut-orange);
+            color: var(--ansut-orange);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, var(--ansut-blue), var(--ansut-blue-light));
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+        
+        th:hover {
+            background: var(--ansut-orange);
+        }
+        
+        th.sortable::after {
+            content: ' ⇅';
+            opacity: 0.5;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid var(--gray-medium);
+        }
+        
+        tbody tr:hover {
+            background: #ffe8d6;
+        }
+        
+        tbody tr.row-paid {
+            background: #f0fff4;
+        }
+        
+        tbody tr.row-pending {
+            background: #fffbeb;
+        }
+        
+        tbody tr.row-late {
+            background: #fef2f2;
+        }
+        
+        td {
+            padding: 0.75rem 1rem;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        .taux-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .taux-bar {
+            width: 60px;
+            height: 6px;
+            background: var(--gray-medium);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .taux-fill {
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .taux-fill.high {
+            background: var(--success);
+        }
+        
+        .taux-fill.medium {
+            background: var(--warning);
+        }
+        
+        .taux-fill.low {
+            background: var(--danger);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .page-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-medium);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .page-btn:hover {
+            background: var(--ansut-orange);
+            color: white;
+            border-color: var(--ansut-orange);
+        }
+        
+        .page-btn.active {
+            background: var(--ansut-blue);
+            color: white;
+            border-color: var(--ansut-blue);
+        }
+        
+        .conformite-hero {
+            background: linear-gradient(135deg, var(--ansut-orange), var(--ansut-blue));
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .score-gauge {
+            width: 200px;
+            height: 200px;
+            margin: 1rem auto;
+            position: relative;
+        }
+        
+        .gauge-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        
+        .conformite-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .conf-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+        }
+        
+        .conf-card.critical {
+            border-left-color: var(--danger);
+        }
+        
+        .conf-card.warning {
+            border-left-color: var(--warning);
+        }
+        
+        .conf-card.info {
+            border-left-color: var(--ansut-orange);
+        }
+        
+        .conf-card h3 {
+            color: var(--ansut-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .conf-card ul {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+        
+        .conf-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .chatbot-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            overflow: hidden;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--ansut-orange), var(--ansut-blue));
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .chatbot-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: var(--gray-light);
+        }
+        
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .chat-avatar.user {
+            background: var(--ansut-blue);
+            color: white;
+        }
+        
+        .chat-avatar.ai {
+            background: var(--ansut-orange);
+            color: white;
+        }
+        
+        .chat-bubble {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            border-top: 1px solid var(--gray-medium);
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-medium);
+            border-radius: 24px;
+            outline: none;
+        }
+        
+        .chatbot-input button {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--ansut-orange), var(--ansut-orange-light));
+            color: white;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .recommendations-table {
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+        
+        .recommendations-table td {
+            padding: 1rem;
+        }
+        
+        .rank-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+        
+        .rank-1 {
+            background: gold;
+            color: #333;
+        }
+        
+        .rank-2 {
+            background: silver;
+            color: #333;
+        }
+        
+        .rank-3 {
+            background: #cd7f32;
+            color: white;
+        }
+        
+        .rank-other {
+            background: var(--gray-medium);
+            color: #666;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background: var(--gray-medium);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: width 0.5s;
+        }
+        
+        .alert-banner {
+            background: #fff3cd;
+            border-left: 5px solid var(--warning);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .alert-banner.critical {
+            background: #f8d7da;
+            border-left-color: var(--danger);
+        }
+        
+        footer {
+            background: var(--ansut-blue);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: var(--ansut-orange);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .kpi-grid,
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+<style>
+    .genspark-notice-dialog {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 10001;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .genspark-notice-content {
+      background-color: white;
+      border-radius: 8px;
+      max-width: 600px;
+      width: 90%;
+      box-sizing: border-box;
+      padding: 10px 30px 30px 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      font-size: 16px;
+    }
+
+    .genspark-notice-title {
+      color: #000;
+      font-family: Arial;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 150%; 
+    }
+
+    .genspark-notice-list {
+      margin: 24px 0;
+      
+      color: #606366;
+      font-family: Arial;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 150%;
+      padding-left: 12px;
+    }
+
+    .genspark-notice-list li {
+      margin-bottom: 12px;
+      list-style-type: disc;
+    }
+
+    .genspark-notice-list li a {
+      color: #606366;
+      text-decoration: underline;
+    }
+
+    .genspark-notice-checkbox {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+      gap: 10px;
+
+      color: #232425;
+
+      font-family: Arial;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+
+    .genspark-notice-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+      
+    .genspark-notice-ok {
+      color: #232425;
+
+      text-align: center;
+      font-family: Arial;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 150%; 
+
+      cursor: pointer;
+      display: flex;
+      height: 40px;
+      padding: 6px 14px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      align-self: stretch;
+      border-radius: 8px;
+      border: 1px solid #000;
+      box-sizing: border-box;
+      width: 100%;
+    }
+  </style><style>@keyframes loading {
+    0% {
+        transform: rotate(0)
+    }
+
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.ag-textarea .MuiInputBase-input::-webkit-scrollbar {
+    height: 6px;
+    width: 6px
+}
+
+.ag-textarea .MuiInputBase-input::-webkit-scrollbar-track {
+    background: transparent
+}
+
+.ag-textarea .MuiInputBase-input::-webkit-scrollbar-thumb {
+    background: #dfdfdf;
+    border-radius: 4px
+}
+
+.ag-textarea .MuiInputBase-input::-webkit-scrollbar-thumb:hover {
+    background: #d4d4d4
+}</style><style>.translated-content .ytCoreImageHost {
+    visibility: visible;
+}</style></head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo-ansut">
+                    <div class="logo-spiral">🌐</div>
+                    <span>ANSUT</span>
+                </div>
+                <div class="header-title">
+                    <h1>Dashboard ERP 2025</h1>
+                    <p>Analyse Transactionnelle &amp; Conformité</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-date">
+                    <i class="far fa-calendar"></i> 04 Décembre 2025
+                </div>
+                <div class="header-user">
+                    <i class="far fa-user-circle"></i> Admin
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav class="nav-tabs">
+        <button class="nav-tab active" onclick="showTab(&#39;overview&#39;)">
+            <i class="fas fa-chart-pie"></i> Vue d'ensemble
+        </button>
+        <button class="nav-tab" onclick="showTab(&#39;prestations&#39;)">
+            <i class="fas fa-list-alt"></i> Prestations Chronologiques
+        </button>
+        <button class="nav-tab" onclick="showTab(&#39;conformite&#39;)">
+            <i class="fas fa-check-circle"></i> Conformité
+        </button>
+        <button class="nav-tab" onclick="showTab(&#39;ia&#39;)">
+            <i class="fas fa-robot"></i> IA &amp; Prédictions
+        </button>
+    </nav>
+    
+    <div class="container">
+        <!-- TAB 1: VUE D'ENSEMBLE -->
+        <div id="tab-overview" class="tab-content active">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="kpi-label">Total Demandes d'Achat</div>
+                    <div class="kpi-value">1,280</div>
+                    <div class="kpi-detail">83.8% clôturées</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="kpi-label">Total Bons de Commande</div>
+                    <div class="kpi-value">450</div>
+                    <div class="kpi-detail">94.9% confirmés</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fas fa-coins"></i></div>
+                    <div class="kpi-label">Montant Total Commandé</div>
+                    <div class="kpi-value">12.33B</div>
+                    <div class="kpi-detail">XOF</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="kpi-label">Montant Facturé</div>
+                    <div class="kpi-value">2.28B</div>
+                    <div class="kpi-detail">18.5% du total</div>
+                </div>
+                
+                <div class="kpi-card alert">
+                    <div class="kpi-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="kpi-label">Montant Restant</div>
+                    <div class="kpi-value">10.05B</div>
+                    <div class="kpi-detail">81.5% en attente</div>
+                </div>
+                
+                <div class="kpi-card alert">
+                    <div class="kpi-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="kpi-label">Score de Conformité</div>
+                    <div class="kpi-value">42/100</div>
+                    <div class="kpi-detail">⚠️ NON CONFORME</div>
+                </div>
+            </div>
+            
+            <div class="alert-banner critical">
+                <i class="fas fa-exclamation-circle" style="font-size: 2rem;"></i>
+                <div>
+                    <strong>ALERTE CRITIQUE:</strong> 360 BC sans facture - 10.05 Milliards XOF bloqués. Action urgente requise.
+                </div>
+            </div>
+            
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i>
+                Analyses Visuelles
+            </h2>
+            
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Évolution Mensuelle DA/BC</h3>
+                    <div class="chart-container">
+                        <canvas id="chartEvolution" style="display: block; box-sizing: border-box; height: 190px; width: 381px;" width="381" height="190"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 class="chart-title">Top 5 Fournisseurs par Montant</h3>
+                    <div class="chart-container">
+                        <canvas id="chartFournisseurs" style="display: block; box-sizing: border-box; height: 190px; width: 381px;" width="381" height="190"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 class="chart-title">Répartition par Statut Facturation</h3>
+                    <div class="chart-container">
+                        <canvas id="chartStatut" style="display: block; box-sizing: border-box; height: 300px; width: 300px;" width="300" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 2: PRESTATIONS CHRONOLOGIQUES -->
+        <div id="tab-prestations" class="tab-content">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-alt"></i>
+                Prestations &amp; Règlements par Ordre Chronologique
+            </h2>
+            
+            <div class="filters-panel">
+                <div class="filters-grid">
+                    <div class="filter-item">
+                        <label><i class="far fa-calendar"></i> Période</label>
+                        <select id="filtrePeriode" onchange="applyFilters()">
+                            <option value="all">Toute l'année 2025</option>
+                            <option value="q1">Q1 (Jan-Mar)</option>
+                            <option value="q2">Q2 (Avr-Jun)</option>
+                            <option value="q3">Q3 (Jul-Sep)</option>
+                            <option value="q4">Q4 (Oct-Déc)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label><i class="fas fa-building"></i> Fournisseur</label>
+                        <select id="filtreFournisseur" onchange="applyFilters()">
+                            <option value="all">Tous</option>
+                            <option value="KANVOO SA">KANVOO SA</option>
+                            <option value="BOX AFRICA">BOX AFRICA</option>
+                            <option value="RENAISSANCE TP">RENAISSANCE TP</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label><i class="fas fa-credit-card"></i> Statut Règlement</label>
+                        <select id="filtreStatut" onchange="applyFilters()">
+                            <option value="all">Tous</option>
+                            <option value="paid">Facturé</option>
+                            <option value="pending">En attente</option>
+                            <option value="late">Retard</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filters-actions">
+                    <button class="btn btn-light" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Réinitialiser
+                    </button>
+                    <button class="btn btn-primary" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i> Appliquer Filtres
+                    </button>
+                </div>
+            </div>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Période Sélectionnée</div>
+                    <div class="kpi-value">Jan - Déc 2025</div>
+                    <div class="kpi-detail">450 Bons de Commande</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-label">Montant Réglé</div>
+                    <div class="kpi-value">2.28B XOF</div>
+                    <div class="kpi-detail">18.5% du total</div>
+                </div>
+                
+                <div class="kpi-card alert">
+                    <div class="kpi-label">Montant en Attente</div>
+                    <div class="kpi-value">10.05B XOF</div>
+                    <div class="kpi-detail">81.5% - 360 BC</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-label">Délai Moyen de Paiement</div>
+                    <div class="kpi-value">38 jours</div>
+                    <div class="kpi-detail">Objectif: 30 jours</div>
+                </div>
+            </div>
+            
+            <div class="timeline-container">
+                <h3 style="color: var(--ansut-blue); margin-bottom: 1.5rem;">
+                    <i class="fas fa-timeline"></i> Timeline Chronologique des BC
+                </h3>
+                
+                <div class="timeline-month">
+                    <div class="month-header">
+                        <div class="month-name">Janvier 2025</div>
+                        <div class="month-stats">
+                            <span>85 BC créés</span>
+                            <span>8 BC réglés (9.4%)</span>
+                            <span>3.8B XOF</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item late">
+                        <div class="item-header">
+                            <span class="item-bc">BC000001235</span>
+                            <span class="badge badge-danger">❌ Non Réglé</span>
+                        </div>
+                        <div class="item-details">
+                            <div><strong>Date:</strong> 02/01/2025</div>
+                            <div><strong>Fournisseur:</strong> VISION SERVICES</div>
+                            <div><strong>Montant:</strong> 27,494,250 XOF</div>
+                            <div><strong>Projet:</strong> VTIC</div>
+                        </div>
+                        <div class="item-footer">
+                            <span class="badge-projet">VTIC</span>
+                            <span style="color: var(--danger);"><i class="far fa-clock"></i> 337 jours d'attente</span>
+                            <button class="btn-icon" onclick="alert(&#39;Détails BC000001235&#39;)">
+                                <i class="fas fa-eye"></i> Détails
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item paid">
+                        <div class="item-header">
+                            <span class="item-bc">BC000001220</span>
+                            <span class="badge badge-success">✅ Réglé le 15/01/2025</span>
+                        </div>
+                        <div class="item-details">
+                            <div><strong>Date:</strong> 05/01/2025</div>
+                            <div><strong>Fournisseur:</strong> KAYDAN TECHNOLOGY</div>
+                            <div><strong>Montant:</strong> 85,000,000 XOF</div>
+                            <div><strong>Projet:</strong> ESERVICES</div>
+                        </div>
+                        <div class="item-footer">
+                            <span class="badge-projet">ESERVICES</span>
+                            <span style="color: var(--success);"><i class="fas fa-check"></i> 10 jours</span>
+                            <span><i class="fas fa-university"></i> Virement BNI</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item pending">
+                        <div class="item-header">
+                            <span class="item-bc">BC000001210</span>
+                            <span class="badge badge-warning">⚠️ En Attente</span>
+                        </div>
+                        <div class="item-details">
+                            <div><strong>Date:</strong> 08/01/2025</div>
+                            <div><strong>Fournisseur:</strong> BOX AFRICA</div>
+                            <div><strong>Montant:</strong> 156,000,000 XOF</div>
+                            <div><strong>Projet:</strong> MRCI</div>
+                        </div>
+                        <div class="item-footer">
+                            <span class="badge-projet">MRCI</span>
+                            <span style="color: var(--warning);"><i class="far fa-clock"></i> 331 jours</span>
+                            <button class="btn-icon" onclick="alert(&#39;Relance envoyée!&#39;)">
+                                <i class="fas fa-paper-plane"></i> Relancer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-month">
+                    <div class="month-header">
+                        <div class="month-name">Février 2025</div>
+                        <div class="month-stats">
+                            <span>52 BC créés</span>
+                            <span>6 BC réglés (11.5%)</span>
+                            <span>2.1B XOF</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item late">
+                        <div class="item-header">
+                            <span class="item-bc">BC000001190</span>
+                            <span class="badge badge-danger">❌ Non Réglé - Sans DA</span>
+                        </div>
+                        <div class="item-details">
+                            <div><strong>Date:</strong> 03/02/2025</div>
+                            <div><strong>Fournisseur:</strong> JFR-SYSTEMS</div>
+                            <div><strong>Montant:</strong> 15,000,000 XOF</div>
+                            <div><strong>Projet:</strong> GID</div>
+                        </div>
+                        <div class="item-footer">
+                            <span class="badge-projet">GID</span>
+                            <span style="color: var(--danger);"><i class="fas fa-exclamation-triangle"></i> Non-conformité</span>
+                            <button class="btn-icon" onclick="alert(&#39;Créer DA rétroactive&#39;)">
+                                <i class="fas fa-plus"></i> Créer DA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <h3 style="color: var(--ansut-blue); margin-bottom: 1rem;">
+                    <i class="fas fa-table"></i> Liste Détaillée des Prestations (Ordre Chronologique)
+                </h3>
+                
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchTable" placeholder="Rechercher par N° BC, fournisseur, projet..." oninput="searchTable()">
+                    </div>
+                    
+                    <div class="table-actions">
+                        <button class="btn-icon" onclick="alert(&#39;Export Excel...&#39;)">
+                            <i class="fas fa-file-excel"></i> Excel
+                        </button>
+                        <button class="btn-icon" onclick="alert(&#39;Export CSV...&#39;)">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                        <button class="btn-icon" onclick="alert(&#39;Export PDF...&#39;)">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <table id="prestationsTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" onclick="sortTable(0)">📅 Date BC</th>
+                            <th class="sortable" onclick="sortTable(1)">🔢 N° BC</th>
+                            <th class="sortable" onclick="sortTable(2)">🏢 Fournisseur</th>
+                            <th>📝 Objet</th>
+                            <th class="sortable" onclick="sortTable(4)">📊 Projet</th>
+                            <th class="sortable text-right" onclick="sortTable(5)">💰 Montant BC</th>
+                            <th class="sortable text-right" onclick="sortTable(6)">✅ Réglé</th>
+                            <th class="sortable text-right" onclick="sortTable(7)">⏳ Restant</th>
+                            <th>📊 Taux</th>
+                            <th>📅 Date Règl.</th>
+                            <th class="sortable" onclick="sortTable(10)">⏱️ Délai</th>
+                        </tr>
+                    </thead>
+                    <tbody id="prestationsTableBody">
+                <tr class="row-late">
+                    <td>02/01/2025</td>
+                    <td><strong>BC000001235</strong></td>
+                    <td>RENAISSANCE TP</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">MAINTENANCE SYSTÈME 1</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">143 782 384 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>143 782 384 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            336 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>04/01/2025</td>
+                    <td><strong>BC000001234</strong></td>
+                    <td>BOX AFRICA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 2</td>
+                    <td><span class="badge-projet">9090</span></td>
+                    <td class="text-right">430 724 605 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>430 724 605 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            333 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>06/01/2025</td>
+                    <td><strong>BC000001233</strong></td>
+                    <td>JFR-SYSTEMS</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FORMATION PERSONNEL 3</td>
+                    <td><span class="badge-projet">9090</span></td>
+                    <td class="text-right">32 094 916 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>32 094 916 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            331 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>06/01/2025</td>
+                    <td><strong>BC000001232</strong></td>
+                    <td>JFR-SYSTEMS</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FORMATION PERSONNEL 4</td>
+                    <td><span class="badge-projet">9090</span></td>
+                    <td class="text-right">114 771 407 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>114 771 407 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            331 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>06/01/2025</td>
+                    <td><strong>BC000001231</strong></td>
+                    <td>KANVOO SA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FORMATION PERSONNEL 5</td>
+                    <td><span class="badge-projet">ESERVICES</span></td>
+                    <td class="text-right">336 010 408 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>336 010 408 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            331 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-paid">
+                    <td>08/01/2025</td>
+                    <td><strong>BC000001230</strong></td>
+                    <td>RENAISSANCE TP</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 6</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">100 982 819 XOF</td>
+                    <td class="text-right">100 982 819 XOF</td>
+                    <td class="text-right"><strong>0 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--success);">100%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill high" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>07/02/2025</td>
+                    <td>
+                        <span class="badge badge-success">
+                            6 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>10/01/2025</td>
+                    <td><strong>BC000001229</strong></td>
+                    <td>KANVOO SA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">AUDIT TECHNIQUE 7</td>
+                    <td><span class="badge-projet">CYBERDEFENSE</span></td>
+                    <td class="text-right">323 520 893 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>323 520 893 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            327 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>13/01/2025</td>
+                    <td><strong>BC000001228</strong></td>
+                    <td>KAYDAN TECHNOLOGY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FOURNITURE ÉQUIPEMENTS 8</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">434 528 768 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>434 528 768 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            324 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-pending">
+                    <td>13/01/2025</td>
+                    <td><strong>BC000001227</strong></td>
+                    <td>RENAISSANCE TP</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 9</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">340 616 257 XOF</td>
+                    <td class="text-right">141 534 384 XOF</td>
+                    <td class="text-right"><strong>199 081 872 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--warning);">41%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill medium" style="width: 41%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-warning">
+                            324 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>13/01/2025</td>
+                    <td><strong>BC000001226</strong></td>
+                    <td>CFAO MOBILITY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 10</td>
+                    <td><span class="badge-projet">ESERVICES</span></td>
+                    <td class="text-right">256 848 964 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>256 848 964 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            324 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>15/01/2025</td>
+                    <td><strong>BC000001225</strong></td>
+                    <td>QUALICOM-CI</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">INFRASTRUCTURE RÉSEAU 11</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">490 349 716 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>490 349 716 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            322 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>16/01/2025</td>
+                    <td><strong>BC000001224</strong></td>
+                    <td>RENAISSANCE TP</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 12</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">297 461 061 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>297 461 061 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            321 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>16/01/2025</td>
+                    <td><strong>BC000001223</strong></td>
+                    <td>BOX AFRICA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FORMATION PERSONNEL 13</td>
+                    <td><span class="badge-projet">CYBERDEFENSE</span></td>
+                    <td class="text-right">450 464 450 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>450 464 450 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            321 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>17/01/2025</td>
+                    <td><strong>BC000001222</strong></td>
+                    <td>KANVOO SA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">AUDIT TECHNIQUE 14</td>
+                    <td><span class="badge-projet">CYBERDEFENSE</span></td>
+                    <td class="text-right">490 571 575 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>490 571 575 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            320 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-pending">
+                    <td>17/01/2025</td>
+                    <td><strong>BC000001221</strong></td>
+                    <td>CFAO MOBILITY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 15</td>
+                    <td><span class="badge-projet">MRCI</span></td>
+                    <td class="text-right">100 927 954 XOF</td>
+                    <td class="text-right">59 994 564 XOF</td>
+                    <td class="text-right"><strong>40 933 389 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--warning);">59%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill medium" style="width: 59%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-warning">
+                            320 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-paid">
+                    <td>19/01/2025</td>
+                    <td><strong>BC000001220</strong></td>
+                    <td>K-AGENCY CONSEIL</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FOURNITURE ÉQUIPEMENTS 16</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">240 811 388 XOF</td>
+                    <td class="text-right">240 811 388 XOF</td>
+                    <td class="text-right"><strong>0 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--success);">100%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill high" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>24/01/2025</td>
+                    <td>
+                        <span class="badge badge-success">
+                            63 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>20/01/2025</td>
+                    <td><strong>BC000001219</strong></td>
+                    <td>BOX AFRICA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FORMATION PERSONNEL 17</td>
+                    <td><span class="badge-projet">VTIC</span></td>
+                    <td class="text-right">258 108 338 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>258 108 338 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            317 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>20/01/2025</td>
+                    <td><strong>BC000001218</strong></td>
+                    <td>VISION SERVICES</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">INFRASTRUCTURE RÉSEAU 18</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">148 890 255 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>148 890 255 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            317 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>22/01/2025</td>
+                    <td><strong>BC000001217</strong></td>
+                    <td>CFAO MOBILITY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">MAINTENANCE SYSTÈME 19</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">148 608 945 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>148 608 945 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            315 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>22/01/2025</td>
+                    <td><strong>BC000001216</strong></td>
+                    <td>JFR-SYSTEMS</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FORMATION PERSONNEL 20</td>
+                    <td><span class="badge-projet">CYBERDEFENSE</span></td>
+                    <td class="text-right">130 209 680 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>130 209 680 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            315 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>22/01/2025</td>
+                    <td><strong>BC000001215</strong></td>
+                    <td>JFR-SYSTEMS</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FORMATION PERSONNEL 21</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">6 427 342 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>6 427 342 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            315 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>22/01/2025</td>
+                    <td><strong>BC000001214</strong></td>
+                    <td>VISION SERVICES</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 22</td>
+                    <td><span class="badge-projet">9090</span></td>
+                    <td class="text-right">495 203 819 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>495 203 819 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            315 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-pending">
+                    <td>23/01/2025</td>
+                    <td><strong>BC000001213</strong></td>
+                    <td>VISION SERVICES</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 23</td>
+                    <td><span class="badge-projet">MRCI</span></td>
+                    <td class="text-right">399 412 025 XOF</td>
+                    <td class="text-right">122 514 883 XOF</td>
+                    <td class="text-right"><strong>276 897 141 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--warning);">30%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill medium" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-warning">
+                            314 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-paid">
+                    <td>23/01/2025</td>
+                    <td><strong>BC000001212</strong></td>
+                    <td>JFR-SYSTEMS</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 24</td>
+                    <td><span class="badge-projet">MRCI</span></td>
+                    <td class="text-right">5 617 425 XOF</td>
+                    <td class="text-right">5 617 425 XOF</td>
+                    <td class="text-right"><strong>0 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--success);">100%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill high" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>09/03/2025</td>
+                    <td>
+                        <span class="badge badge-success">
+                            59 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-paid">
+                    <td>23/01/2025</td>
+                    <td><strong>BC000001211</strong></td>
+                    <td>KAYDAN TECHNOLOGY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 25</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">328 899 066 XOF</td>
+                    <td class="text-right">328 899 066 XOF</td>
+                    <td class="text-right"><strong>0 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--success);">100%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill high" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>05/03/2025</td>
+                    <td>
+                        <span class="badge badge-success">
+                            12 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>23/01/2025</td>
+                    <td><strong>BC000001210</strong></td>
+                    <td>PREMIUM TECHNOLOGIE</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">AUDIT TECHNIQUE 26</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">352 359 600 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>352 359 600 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            314 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>23/01/2025</td>
+                    <td><strong>BC000001209</strong></td>
+                    <td>JFR-SYSTEMS</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">INFRASTRUCTURE RÉSEAU 27</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">245 439 470 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>245 439 470 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            314 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-paid">
+                    <td>23/01/2025</td>
+                    <td><strong>BC000001208</strong></td>
+                    <td>VISION SERVICES</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">AUDIT TECHNIQUE 28</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">293 364 671 XOF</td>
+                    <td class="text-right">293 364 671 XOF</td>
+                    <td class="text-right"><strong>0 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--success);">100%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill high" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>04/03/2025</td>
+                    <td>
+                        <span class="badge badge-success">
+                            44 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>25/01/2025</td>
+                    <td><strong>BC000001207</strong></td>
+                    <td>RENAISSANCE TP</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">MAINTENANCE SYSTÈME 29</td>
+                    <td><span class="badge-projet">VTIC</span></td>
+                    <td class="text-right">396 350 681 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>396 350 681 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            312 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>26/01/2025</td>
+                    <td><strong>BC000001206</strong></td>
+                    <td>VISION SERVICES</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">MAINTENANCE SYSTÈME 30</td>
+                    <td><span class="badge-projet">VTIC</span></td>
+                    <td class="text-right">467 298 668 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>467 298 668 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            311 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>27/01/2025</td>
+                    <td><strong>BC000001205</strong></td>
+                    <td>BOX AFRICA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">AUDIT TECHNIQUE 31</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">150 091 424 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>150 091 424 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            310 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>30/01/2025</td>
+                    <td><strong>BC000001204</strong></td>
+                    <td>KAYDAN TECHNOLOGY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 32</td>
+                    <td><span class="badge-projet">VTIC</span></td>
+                    <td class="text-right">235 252 651 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>235 252 651 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            307 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-pending">
+                    <td>01/02/2025</td>
+                    <td><strong>BC000001203</strong></td>
+                    <td>JFR-SYSTEMS</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">MAINTENANCE SYSTÈME 33</td>
+                    <td><span class="badge-projet">ESERVICES</span></td>
+                    <td class="text-right">297 539 399 XOF</td>
+                    <td class="text-right">138 746 240 XOF</td>
+                    <td class="text-right"><strong>158 793 158 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--warning);">46%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill medium" style="width: 46%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-warning">
+                            305 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>01/02/2025</td>
+                    <td><strong>BC000001202</strong></td>
+                    <td>K-AGENCY CONSEIL</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">INFRASTRUCTURE RÉSEAU 34</td>
+                    <td><span class="badge-projet">ESERVICES</span></td>
+                    <td class="text-right">72 126 247 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>72 126 247 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            305 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>01/02/2025</td>
+                    <td><strong>BC000001201</strong></td>
+                    <td>BOX AFRICA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 35</td>
+                    <td><span class="badge-projet">VTIC</span></td>
+                    <td class="text-right">418 983 458 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>418 983 458 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            305 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-paid">
+                    <td>01/02/2025</td>
+                    <td><strong>BC000001200</strong></td>
+                    <td>BOX AFRICA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FOURNITURE ÉQUIPEMENTS 36</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">419 985 933 XOF</td>
+                    <td class="text-right">419 985 933 XOF</td>
+                    <td class="text-right"><strong>0 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--success);">100%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill high" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>22/02/2025</td>
+                    <td>
+                        <span class="badge badge-success">
+                            50 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>01/02/2025</td>
+                    <td><strong>BC000001199</strong></td>
+                    <td>CFAO MOBILITY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 37</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">159 125 036 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>159 125 036 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            305 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-paid">
+                    <td>04/02/2025</td>
+                    <td><strong>BC000001198</strong></td>
+                    <td>KAYDAN TECHNOLOGY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 38</td>
+                    <td><span class="badge-projet">9090</span></td>
+                    <td class="text-right">484 765 341 XOF</td>
+                    <td class="text-right">484 765 341 XOF</td>
+                    <td class="text-right"><strong>0 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--success);">100%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill high" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>08/03/2025</td>
+                    <td>
+                        <span class="badge badge-success">
+                            38 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>06/02/2025</td>
+                    <td><strong>BC000001197</strong></td>
+                    <td>RENAISSANCE TP</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">INFRASTRUCTURE RÉSEAU 39</td>
+                    <td><span class="badge-projet">ESERVICES</span></td>
+                    <td class="text-right">348 045 497 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>348 045 497 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            300 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>09/02/2025</td>
+                    <td><strong>BC000001196</strong></td>
+                    <td>KANVOO SA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FOURNITURE ÉQUIPEMENTS 40</td>
+                    <td><span class="badge-projet">ESERVICES</span></td>
+                    <td class="text-right">27 283 683 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>27 283 683 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            297 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-paid">
+                    <td>09/02/2025</td>
+                    <td><strong>BC000001195</strong></td>
+                    <td>JFR-SYSTEMS</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">MAINTENANCE SYSTÈME 41</td>
+                    <td><span class="badge-projet">VTIC</span></td>
+                    <td class="text-right">103 856 737 XOF</td>
+                    <td class="text-right">103 856 737 XOF</td>
+                    <td class="text-right"><strong>0 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--success);">100%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill high" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>02/03/2025</td>
+                    <td>
+                        <span class="badge badge-success">
+                            5 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>10/02/2025</td>
+                    <td><strong>BC000001194</strong></td>
+                    <td>BOX AFRICA</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">INFRASTRUCTURE RÉSEAU 42</td>
+                    <td><span class="badge-projet">CYBERDEFENSE</span></td>
+                    <td class="text-right">11 471 086 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>11 471 086 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            296 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>10/02/2025</td>
+                    <td><strong>BC000001193</strong></td>
+                    <td>JFR-SYSTEMS</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 43</td>
+                    <td><span class="badge-projet">ESERVICES</span></td>
+                    <td class="text-right">150 265 303 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>150 265 303 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            296 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>10/02/2025</td>
+                    <td><strong>BC000001192</strong></td>
+                    <td>QUALICOM-CI</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 44</td>
+                    <td><span class="badge-projet">MRCI</span></td>
+                    <td class="text-right">17 550 150 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>17 550 150 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            296 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>10/02/2025</td>
+                    <td><strong>BC000001191</strong></td>
+                    <td>KAYDAN TECHNOLOGY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 45</td>
+                    <td><span class="badge-projet">GID</span></td>
+                    <td class="text-right">289 804 430 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>289 804 430 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            296 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-pending">
+                    <td>13/02/2025</td>
+                    <td><strong>BC000001190</strong></td>
+                    <td>QUALICOM-CI</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">DÉVELOPPEMENT 46</td>
+                    <td><span class="badge-projet">ESERVICES</span></td>
+                    <td class="text-right">385 736 332 XOF</td>
+                    <td class="text-right">283 251 935 XOF</td>
+                    <td class="text-right"><strong>102 484 396 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--warning);">73%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill medium" style="width: 73%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-warning">
+                            293 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>15/02/2025</td>
+                    <td><strong>BC000001189</strong></td>
+                    <td>KAYDAN TECHNOLOGY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">FOURNITURE ÉQUIPEMENTS 47</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">87 687 583 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>87 687 583 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            291 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>15/02/2025</td>
+                    <td><strong>BC000001188</strong></td>
+                    <td>CFAO MOBILITY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 48</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">93 953 417 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>93 953 417 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            291 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-paid">
+                    <td>17/02/2025</td>
+                    <td><strong>BC000001187</strong></td>
+                    <td>KAYDAN TECHNOLOGY</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">AUDIT TECHNIQUE 49</td>
+                    <td><span class="badge-projet">FAFCI</span></td>
+                    <td class="text-right">142 221 942 XOF</td>
+                    <td class="text-right">142 221 942 XOF</td>
+                    <td class="text-right"><strong>0 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--success);">100%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill high" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>22/02/2025</td>
+                    <td>
+                        <span class="badge badge-success">
+                            29 jours
+                        </span>
+                    </td>
+                </tr>
+            
+                <tr class="row-late">
+                    <td>17/02/2025</td>
+                    <td><strong>BC000001186</strong></td>
+                    <td>VISION SERVICES</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">SERVICES CONSEIL 50</td>
+                    <td><span class="badge-projet">9090</span></td>
+                    <td class="text-right">195 885 766 XOF</td>
+                    <td class="text-right">0 XOF</td>
+                    <td class="text-right"><strong>195 885 766 XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: var(--danger);">0%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill low" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>-</td>
+                    <td>
+                        <span class="badge badge-danger">
+                            289 jours
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+                </table>
+                
+                <div class="pagination" id="pagination"><button class="page-btn" onclick="changePage(1)" disabled="">« Premier</button><button class="page-btn" onclick="changePage(0)" disabled="">‹ Préc.</button><span style="padding: 0 1rem;">Page <strong>1</strong> sur <strong>9</strong></span><button class="page-btn" onclick="changePage(2)">Suiv. ›</button><button class="page-btn" onclick="changePage(9)">Dernier »</button></div>
+            </div>
+            
+            <div class="charts-grid" style="margin-top: 2rem;">
+                <div class="chart-card">
+                    <h3 class="chart-title">Règlements Mensuels</h3>
+                    <div class="chart-container">
+                        <canvas id="chartReglementsMensuels"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 class="chart-title">Taux de Règlement par Projet</h3>
+                    <div class="chart-container">
+                        <canvas id="chartTauxProjet"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 3: CONFORMITÉ -->
+        <div id="tab-conformite" class="tab-content">
+            <div class="conformite-hero">
+                <h2>🔍 AUDIT DE CONFORMITÉ</h2>
+                <div class="score-gauge">
+                    <canvas id="gaugeScore"></canvas>
+                    <div class="gauge-value">42%</div>
+                </div>
+                <h3>Score de Conformité Global</h3>
+                <p style="font-size: 1.125rem; margin-top: 0.5rem;">🔴 NON CONFORME - Action Urgente Requise</p>
+            </div>
+            
+            <div class="conformite-cards">
+                <div class="conf-card critical">
+                    <h3>🔴 CRITIQUES (2)</h3>
+                    <ul>
+                        <li><strong>360 BC sans facture</strong><br>10.05 Milliards XOF bloqués</li>
+                        <li><strong>9 BC sans DA</strong><br>69 Millions XOF - Non-conformité procédurale</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="showTab(&#39;prestations&#39;)">Voir détails</button>
+                </div>
+                
+                <div class="conf-card warning">
+                    <h3>🟠 AVERTISSEMENTS (3)</h3>
+                    <ul>
+                        <li><strong>841 DA sans référence</strong><br>65.7% - Traçabilité compromise</li>
+                        <li><strong>660 DA clôturées sans BC</strong><br>Processus incomplet</li>
+                        <li><strong>23 DA en retard soumission</strong><br>&gt;7 jours délai</li>
+                    </ul>
+                    <button class="btn btn-primary">Voir détails</button>
+                </div>
+                
+                <div class="conf-card info">
+                    <h3>🟡 À SURVEILLER (2)</h3>
+                    <ul>
+                        <li><strong>Factures partielles</strong><br>12 BC nécessitent suivi</li>
+                        <li><strong>Montants anormaux</strong><br>18 BC &gt;100M ou =0</li>
+                    </ul>
+                    <button class="btn btn-primary">Voir détails</button>
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <h3 style="color: var(--ansut-blue); margin-bottom: 1rem;">
+                    🚨 BC sans Facture - Liste Prioritaire
+                </h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>N° BC</th>
+                            <th>Fournisseur</th>
+                            <th class="text-right">Montant</th>
+                            <th>Jours Attente</th>
+                            <th>Priorité</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-late">
+                            <td><strong>BC000001235</strong></td>
+                            <td>VISION SERVICES</td>
+                            <td class="text-right">27,494,250 XOF</td>
+                            <td><span class="badge badge-danger">337 jours</span></td>
+                            <td><span class="badge badge-danger">URGENTE</span></td>
+                            <td>
+                                <button class="btn-icon" onclick="alert(&#39;Relance envoyée!&#39;)">
+                                    <i class="fas fa-paper-plane"></i> Relancer
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="row-late">
+                            <td><strong>BC000001232</strong></td>
+                            <td>K-AGENCY CONSEIL</td>
+                            <td class="text-right">200,000 XOF</td>
+                            <td><span class="badge badge-danger">335 jours</span></td>
+                            <td><span class="badge badge-danger">URGENTE</span></td>
+                            <td>
+                                <button class="btn-icon">
+                                    <i class="fas fa-paper-plane"></i> Relancer
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="row-late">
+                            <td><strong>BC000001230</strong></td>
+                            <td>PREMIUM TECHNOLOGIE</td>
+                            <td class="text-right">2,832,000 XOF</td>
+                            <td><span class="badge badge-danger">335 jours</span></td>
+                            <td><span class="badge badge-danger">URGENTE</span></td>
+                            <td>
+                                <button class="btn-icon">
+                                    <i class="fas fa-paper-plane"></i> Relancer
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="alert(&#39;Export Excel des 360 BC...&#39;)">
+                    <i class="fas fa-download"></i> Exporter Liste Complète (360 BC)
+                </button>
+            </div>
+            
+            <div class="table-wrapper" style="margin-top: 2rem;">
+                <h3 style="color: var(--ansut-blue); margin-bottom: 1rem;">
+                    ⚠️ BC sans DA - Non-Conformité Procédurale (9 BC)
+                </h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>N° BC</th>
+                            <th>Fournisseur</th>
+                            <th class="text-right">Montant</th>
+                            <th>Date Création</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-late">
+                            <td><strong>BC000001190</strong></td>
+                            <td>JFR-SYSTEMS</td>
+                            <td class="text-right">0 XOF</td>
+                            <td>03/02/2025</td>
+                            <td>
+                                <button class="btn-icon" onclick="alert(&#39;Créer DA rétroactive...&#39;)">
+                                    <i class="fas fa-plus"></i> Créer DA
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="row-late">
+                            <td><strong>BC000001155</strong></td>
+                            <td>KANVOO SA</td>
+                            <td class="text-right">0 XOF</td>
+                            <td>15/03/2025</td>
+                            <td>
+                                <button class="btn-icon">
+                                    <i class="fas fa-plus"></i> Créer DA
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="row-late">
+                            <td><strong>BC000000918</strong></td>
+                            <td>PERFECT SERVICES</td>
+                            <td class="text-right">45,000,000 XOF</td>
+                            <td>10/05/2025</td>
+                            <td>
+                                <button class="btn-icon">
+                                    <i class="fas fa-plus"></i> Créer DA
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="row-late">
+                            <td><strong>BC000000917</strong></td>
+                            <td>KADJANE THEODORE</td>
+                            <td class="text-right">24,000,000 XOF</td>
+                            <td>12/05/2025</td>
+                            <td>
+                                <button class="btn-icon">
+                                    <i class="fas fa-plus"></i> Créer DA
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="alert(&#39;Création groupée de DAs...&#39;)">
+                    <i class="fas fa-plus-circle"></i> Créer DAs Groupées (9 BC)
+                </button>
+            </div>
+        </div>
+        
+        <!-- TAB 4: IA & PRÉDICTIONS -->
+        <div id="tab-ia" class="tab-content">
+            <div class="conformite-hero">
+                <h2>🤖 ASSISTANT IA - ANALYSE INTELLIGENTE</h2>
+                <div class="score-gauge">
+                    <canvas id="gaugeHealth"></canvas>
+                    <div class="gauge-value">42</div>
+                </div>
+                <h3>Score de Santé Global</h3>
+                <p style="font-size: 1.125rem; margin-top: 0.5rem;">⚠️ CRITIQUE - Amélioration Urgente Nécessaire</p>
+            </div>
+            
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">💡 Insights Automatiques du Jour</h3>
+                    <div style="padding: 1rem;">
+                        <div style="margin-bottom: 1rem; padding: 1rem; background: #fef2f2; border-left: 4px solid var(--danger); border-radius: 6px;">
+                            <strong style="color: var(--danger);">🚨 ALERTE CRITIQUE</strong>
+                            <p style="margin-top: 0.5rem;">Taux de facturation à 18.5% - En baisse de 5 points ce mois. Impact: 10.05 Milliards XOF bloqués.</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem; padding: 1rem; background: #fffbeb; border-left: 4px solid var(--warning); border-radius: 6px;">
+                            <strong style="color: var(--warning);">💰 OPPORTUNITÉ</strong>
+                            <p style="margin-top: 0.5rem;">Top 10 BC en attente = 4.2 Milliards XOF récupérables. ROI estimé: 420x si traitement prioritaire.</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem; padding: 1rem; background: #f0f9ff; border-left: 4px solid var(--ansut-blue); border-radius: 6px;">
+                            <strong style="color: var(--ansut-blue);">📊 TENDANCE</strong>
+                            <p style="margin-top: 0.5rem;">Concentration fournisseurs: Top 5 représentent 52% des montants (5.9B XOF).</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem; padding: 1rem; background: #fef3e7; border-left: 4px solid var(--ansut-orange); border-radius: 6px;">
+                            <strong style="color: var(--ansut-orange);">⏱️ GOULOT D'ÉTRANGLEMENT</strong>
+                            <p style="margin-top: 0.5rem;">Délai moyen DA→BC: 18 jours (+45% vs benchmark 12 jours).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 class="chart-title">📈 Prédictions 3 Mois (Jan-Mar 2026)</h3>
+                    <div class="chart-container">
+                        <canvas id="chartPredictions"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 class="chart-title">⚠️ Anomalies Détectées (15 cas)</h3>
+                    <table style="font-size: 0.8rem;">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Entité</th>
+                                <th>Écart</th>
+                                <th>Gravité</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Montant</td>
+                                <td>BC000001235</td>
+                                <td>+83%</td>
+                                <td><span class="badge badge-danger">HAUTE</span></td>
+                            </tr>
+                            <tr>
+                                <td>Délai</td>
+                                <td>DA-VTIC-042</td>
+                                <td>+543%</td>
+                                <td><span class="badge badge-warning">MOYENNE</span></td>
+                            </tr>
+                            <tr>
+                                <td>Montant</td>
+                                <td>BC000001190</td>
+                                <td>0 XOF</td>
+                                <td><span class="badge badge-danger">HAUTE</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <i class="fas fa-robot" style="font-size: 1.5rem;"></i>
+                    <div>
+                        <h3 style="margin: 0;">💬 Assistant IA</h3>
+                        <p style="font-size: 0.875rem; opacity: 0.9; margin: 0;">Posez vos questions sur les données ERP</p>
+                    </div>
+                </div>
+                
+                <div class="chatbot-messages" id="chatMessages">
+                    <div class="chat-message">
+                        <div class="chat-avatar ai"><i class="fas fa-robot"></i></div>
+                        <div class="chat-bubble">
+                            Bonjour! Je suis votre assistant IA pour l'analyse ERP 2025. Posez-moi des questions sur les prestations, règlements, conformité ou demandez des recommandations.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chatbot-input">
+                    <input type="text" id="chatInput" placeholder="Posez votre question..." onkeypress="if(event.key===&#39;Enter&#39;) sendMessage()">
+                    <button onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i> Envoyer
+                    </button>
+                </div>
+                
+                <div style="padding: 1rem; background: var(--gray-light); font-size: 0.875rem;">
+                    <strong>Questions suggérées:</strong>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+                        <button class="btn-icon" onclick="askQuestion(&#39;Quel est le taux de facturation?&#39;)">Taux de facturation?</button>
+                        <button class="btn-icon" onclick="askQuestion(&#39;Combien de BC sont en attente?&#39;)">BC en attente?</button>
+                        <button class="btn-icon" onclick="askQuestion(&#39;Quels sont les fournisseurs prioritaires?&#39;)">Fournisseurs prioritaires?</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-wrapper" style="margin-top: 2rem;">
+                <h3 style="color: var(--ansut-blue); margin-bottom: 1rem;">
+                    🎯 Recommandations Prioritaires
+                </h3>
+                
+                <table class="recommendations-table">
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Action Recommandée</th>
+                            <th>Impact Financier</th>
+                            <th>Difficulté</th>
+                            <th>ROI</th>
+                            <th>Délai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div class="rank-badge rank-1">🥇</div></td>
+                            <td><strong>Facturer top 10 BC en attente</strong></td>
+                            <td>4.2 Milliards XOF</td>
+                            <td><span class="badge badge-success">Faible</span></td>
+                            <td><strong>420x</strong></td>
+                            <td>2 semaines</td>
+                        </tr>
+                        <tr>
+                            <td><div class="rank-badge rank-2">🥈</div></td>
+                            <td><strong>Audit et régularisation 9 BC sans DA</strong></td>
+                            <td>69 Millions XOF</td>
+                            <td><span class="badge badge-warning">Moyenne</span></td>
+                            <td><strong>138x</strong></td>
+                            <td>1 mois</td>
+                        </tr>
+                        <tr>
+                            <td><div class="rank-badge rank-3">🥉</div></td>
+                            <td><strong>Relance fournisseur KANVOO SA</strong></td>
+                            <td>2.35 Milliards XOF</td>
+                            <td><span class="badge badge-success">Faible</span></td>
+                            <td><strong>235x</strong></td>
+                            <td>1 semaine</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <p style="font-size: 1.125rem; margin-bottom: 0.5rem;"><strong>ANSUT</strong> - Agence Nationale du Service Universel des Télécommunications-TIC</p>
+            <p style="font-size: 0.875rem; opacity: 0.9;">Dashboard ERP v3.0 | Dernière mise à jour: 04/12/2025</p>
+            <div class="footer-links">
+                <a href="https://www.genspark.ai/api/files/s/sr5ATkBi#"><i class="fas fa-book"></i> Documentation</a>
+                <a href="https://www.genspark.ai/api/files/s/sr5ATkBi#"><i class="fas fa-life-ring"></i> Support</a>
+                <a href="https://www.genspark.ai/api/files/s/sr5ATkBi#"><i class="fas fa-code"></i> API</a>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.875rem;">© 2025 ANSUT - Tous droits réservés</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Data for 450 BCs
+        const bcData = generateBCData();
+        
+        function generateBCData() {
+            const suppliers = ['KANVOO SA', 'BOX AFRICA', 'RENAISSANCE TP', 'QUALICOM-CI', 'KAYDAN TECHNOLOGY', 
+                             'VISION SERVICES', 'K-AGENCY CONSEIL', 'PREMIUM TECHNOLOGIE', 'JFR-SYSTEMS', 'CFAO MOBILITY'];
+            const projects = ['VTIC', 'ESERVICES', '9090', 'CYBERDEFENSE', 'GID', 'MRCI', 'FAFCI'];
+            const objects = ['FOURNITURE ÉQUIPEMENTS', 'SERVICES CONSEIL', 'INFRASTRUCTURE RÉSEAU', 
+                           'MAINTENANCE SYSTÈME', 'FORMATION PERSONNEL', 'AUDIT TECHNIQUE', 'DÉVELOPPEMENT'];
+            
+            const data = [];
+            let currentDate = new Date('2025-01-02');
+            
+            for (let i = 1; i <= 450; i++) {
+                const montant = Math.floor(Math.random() * 500000000) + 1000000;
+                const isPaid = Math.random() > 0.815; // 18.5% paid
+                const isPartial = !isPaid && Math.random() > 0.9;
+                const montantRegle = isPaid ? montant : (isPartial ? montant * (0.3 + Math.random() * 0.5) : 0);
+                const daysSinceBC = Math.floor((new Date('2025-12-04') - currentDate) / (1000 * 60 * 60 * 24));
+                
+                data.push({
+                    date: currentDate.toISOString().split('T')[0],
+                    numero: 'BC' + String(1236 - i).padStart(9, '0'),
+                    fournisseur: suppliers[Math.floor(Math.random() * suppliers.length)],
+                    objet: objects[Math.floor(Math.random() * objects.length)] + ' ' + i,
+                    projet: projects[Math.floor(Math.random() * projects.length)],
+                    montantBC: montant,
+                    montantRegle: Math.floor(montantRegle),
+                    montantRestant: Math.floor(montant - montantRegle),
+                    taux: Math.floor((montantRegle / montant) * 100),
+                    dateReglement: isPaid ? new Date(currentDate.getTime() + (Math.random() * 45 * 24 * 60 * 60 * 1000)).toISOString().split('T')[0] : null,
+                    delai: isPaid ? Math.floor(Math.random() * 60) + 5 : daysSinceBC,
+                    status: isPaid ? 'paid' : (isPartial ? 'partial' : 'pending')
+                });
+                
+                // Increment date
+                if (Math.random() > 0.5) {
+                    currentDate = new Date(currentDate.getTime() + (Math.random() * 3 * 24 * 60 * 60 * 1000));
+                }
+            }
+            
+            return data.sort((a, b) => new Date(a.date) - new Date(b.date));
+        }
+        
+        let currentPage = 1;
+        const rowsPerPage = 50;
+        let filteredData = [...bcData];
+        
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.closest('.nav-tab').classList.add('active');
+            
+            // Render charts for active tab
+            if (tabName === 'overview') {
+                renderOverviewCharts();
+            } else if (tabName === 'prestations') {
+                renderPrestationsTable();
+                renderPrestationsCharts();
+            } else if (tabName === 'conformite') {
+                renderConformiteGauge();
+            } else if (tabName === 'ia') {
+                renderIACharts();
+            }
+        }
+        
+        function renderPrestationsTable() {
+            const tbody = document.getElementById('prestationsTableBody');
+            const start = (currentPage - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+            const pageData = filteredData.slice(start, end);
+            
+            tbody.innerHTML = pageData.map(bc => `
+                <tr class="row-${bc.status === 'paid' ? 'paid' : bc.status === 'partial' ? 'pending' : 'late'}">
+                    <td>${new Date(bc.date).toLocaleDateString('fr-FR')}</td>
+                    <td><strong>${bc.numero}</strong></td>
+                    <td>${bc.fournisseur}</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">${bc.objet}</td>
+                    <td><span class="badge-projet">${bc.projet}</span></td>
+                    <td class="text-right">${bc.montantBC.toLocaleString('fr-FR')} XOF</td>
+                    <td class="text-right">${bc.montantRegle.toLocaleString('fr-FR')} XOF</td>
+                    <td class="text-right"><strong>${bc.montantRestant.toLocaleString('fr-FR')} XOF</strong></td>
+                    <td>
+                        <div class="taux-cell">
+                            <span style="font-weight: 600; color: ${bc.taux === 100 ? 'var(--success)' : bc.taux > 0 ? 'var(--warning)' : 'var(--danger)'};">${bc.taux}%</span>
+                            <div class="taux-bar">
+                                <div class="taux-fill ${bc.taux === 100 ? 'high' : bc.taux > 0 ? 'medium' : 'low'}" style="width: ${bc.taux}%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${bc.dateReglement ? new Date(bc.dateReglement).toLocaleDateString('fr-FR') : '-'}</td>
+                    <td>
+                        <span class="badge ${bc.status === 'paid' ? 'badge-success' : bc.status === 'partial' ? 'badge-warning' : 'badge-danger'}">
+                            ${bc.delai} jours
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+            
+            renderPagination();
+        }
+        
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+            const pagination = document.getElementById('pagination');
+            
+            let html = `<button class="page-btn" onclick="changePage(1)" ${currentPage === 1 ? 'disabled' : ''}>« Premier</button>`;
+            html += `<button class="page-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>‹ Préc.</button>`;
+            html += `<span style="padding: 0 1rem;">Page <strong>${currentPage}</strong> sur <strong>${totalPages}</strong></span>`;
+            html += `<button class="page-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Suiv. ›</button>`;
+            html += `<button class="page-btn" onclick="changePage(${totalPages})" ${currentPage === totalPages ? 'disabled' : ''}>Dernier »</button>`;
+            
+            pagination.innerHTML = html;
+        }
+        
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderPrestationsTable();
+        }
+        
+        function applyFilters() {
+            const periode = document.getElementById('filtrePeriode').value;
+            const fournisseur = document.getElementById('filtreFournisseur').value;
+            const statut = document.getElementById('filtreStatut').value;
+            
+            filteredData = bcData.filter(bc => {
+                const month = new Date(bc.date).getMonth();
+                const periodeMatch = periode === 'all' || 
+                    (periode === 'q1' && month < 3) ||
+                    (periode === 'q2' && month >= 3 && month < 6) ||
+                    (periode === 'q3' && month >= 6 && month < 9) ||
+                    (periode === 'q4' && month >= 9);
+                
+                const fournisseurMatch = fournisseur === 'all' || bc.fournisseur === fournisseur;
+                const statutMatch = statut === 'all' || bc.status === statut;
+                
+                return periodeMatch && fournisseurMatch && statutMatch;
+            });
+            
+            currentPage = 1;
+            renderPrestationsTable();
+        }
+        
+        function resetFilters() {
+            document.getElementById('filtrePeriode').value = 'all';
+            document.getElementById('filtreFournisseur').value = 'all';
+            document.getElementById('filtreStatut').value = 'all';
+            filteredData = [...bcData];
+            currentPage = 1;
+            renderPrestationsTable();
+        }
+        
+        function searchTable() {
+            const searchTerm = document.getElementById('searchTable').value.toLowerCase();
+            filteredData = bcData.filter(bc => 
+                bc.numero.toLowerCase().includes(searchTerm) ||
+                bc.fournisseur.toLowerCase().includes(searchTerm) ||
+                bc.projet.toLowerCase().includes(searchTerm)
+            );
+            currentPage = 1;
+            renderPrestationsTable();
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('chatMessages');
+            
+            // User message
+            messagesDiv.innerHTML += `
+                <div class="chat-message">
+                    <div class="chat-avatar user"><i class="fas fa-user"></i></div>
+                    <div class="chat-bubble">${message}</div>
+                </div>
+            `;
+            
+            // AI response
+            setTimeout(() => {
+                const response = getAIResponse(message);
+                messagesDiv.innerHTML += `
+                    <div class="chat-message">
+                        <div class="chat-avatar ai"><i class="fas fa-robot"></i></div>
+                        <div class="chat-bubble">${response}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 500);
+            
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+        
+        function getAIResponse(message) {
+            const msg = message.toLowerCase();
+            
+            if (msg.includes('taux') && msg.includes('facturation')) {
+                return 'Le taux de facturation actuel est de <strong>18.5%</strong>. Cela signifie que sur 12.33 Milliards XOF commandés, seulement 2.28 Milliards ont été facturés. Il reste <strong>10.05 Milliards XOF en attente</strong> (360 BC non facturés).';
+            } else if (msg.includes('combien') && msg.includes('attente')) {
+                return '<strong>360 BC sont en attente de règlement</strong>, représentant 10.05 Milliards XOF (81.5% du total). Les plus anciens ont plus de 300 jours d\'attente.';
+            } else if (msg.includes('fournisseur') && msg.includes('priorit')) {
+                return 'Les fournisseurs prioritaires sont:<br>1. <strong>KANVOO SA</strong>: 2.35B XOF (77% réglé, reste 550M)<br>2. <strong>BOX AFRICA</strong>: 1.43B XOF (65% réglé)<br>3. <strong>RENAISSANCE TP</strong>: 1.21B XOF (58% réglé)';
+            } else if (msg.includes('recommand') || msg.includes('faire')) {
+                return 'Mes recommandations prioritaires:<br>🥇 <strong>Facturer les top 10 BC</strong> = 4.2B XOF récupérables (ROI 420x)<br>🥈 <strong>Régulariser les 9 BC sans DA</strong> = 69M XOF (ROI 138x)<br>🥉 <strong>Relancer KANVOO SA</strong> pour 550M XOF restants';
+            } else {
+                return 'Je peux vous aider avec:<br>• Le taux de facturation<br>• Le nombre de BC en attente<br>• Les fournisseurs prioritaires<br>• Des recommandations d\'action<br><br>Reformulez votre question ou choisissez un sujet ci-dessus.';
+            }
+        }
+        
+        // Chart configurations
+        function renderOverviewCharts() {
+            // Chart 1: Evolution mensuelle
+            const ctx1 = document.getElementById('chartEvolution');
+            if (ctx1) {
+                new Chart(ctx1, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+                        datasets: [{
+                            label: 'DA Créées',
+                            data: [350, 145, 98, 115, 102, 88, 95, 87, 76, 65, 45, 14],
+                            borderColor: '#005CAA',
+                            backgroundColor: 'rgba(0, 92, 170, 0.1)',
+                            tension: 0.4
+                        }, {
+                            label: 'BC Créés',
+                            data: [85, 52, 38, 42, 35, 28, 32, 28, 22, 18, 12, 3],
+                            borderColor: '#F47920',
+                            backgroundColor: 'rgba(244, 121, 32, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { position: 'top' }
+                        }
+                    }
+                });
+            }
+            
+            // Chart 2: Top fournisseurs
+            const ctx2 = document.getElementById('chartFournisseurs');
+            if (ctx2) {
+                new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                        labels: ['KANVOO SA', 'BOX AFRICA', 'RENAISSANCE TP', 'COGEC IVOIRE', 'AFRIC TELECOM'],
+                        datasets: [{
+                            label: 'Montant (Milliards XOF)',
+                            data: [2.35, 1.43, 1.21, 0.88, 0.65],
+                            backgroundColor: ['#F47920', '#FF9A56', '#FFA870', '#FFB78A', '#FFC6A4']
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+            
+            // Chart 3: Statut
+            const ctx3 = document.getElementById('chartStatut');
+            if (ctx3) {
+                new Chart(ctx3, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Facturés', 'En attente'],
+                        datasets: [{
+                            data: [18.5, 81.5],
+                            backgroundColor: ['#28A745', '#F47920']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            }
+        }
+        
+        function renderPrestationsCharts() {
+            // Chart: Reglements mensuels
+            const ctx = document.getElementById('chartReglementsMensuels');
+            if (ctx && !ctx.chart) {
+                ctx.chart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+                        datasets: [{
+                            label: 'Commandé (Milliards)',
+                            data: [3.8, 2.1, 1.5, 1.8, 1.2, 0.9, 1.0, 0.8, 0.6, 0.4, 0.2, 0.03],
+                            backgroundColor: 'rgba(0, 92, 170, 0.7)'
+                        }, {
+                            label: 'Réglé (Milliards)',
+                            data: [0.35, 0.28, 0.22, 0.31, 0.19, 0.15, 0.18, 0.14, 0.11, 0.08, 0.05, 0.01],
+                            backgroundColor: 'rgba(244, 121, 32, 0.7)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: { legend: { position: 'top' } }
+                    }
+                });
+            }
+            
+            // Chart: Taux par projet
+            const ctx2 = document.getElementById('chartTauxProjet');
+            if (ctx2 && !ctx2.chart) {
+                ctx2.chart = new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                        labels: ['VTIC', 'ESERVICES', '9090', 'CYBERDEFENSE', 'GID', 'MRCI', 'FAFCI'],
+                        datasets: [{
+                            label: 'Taux Règlement (%)',
+                            data: [22, 19, 15, 21, 18, 16, 14],
+                            backgroundColor: ['#F47920', '#FF9A56', '#FFA870', '#FFB78A', '#FFC6A4', '#FFD5BE', '#FFE4D8']
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+        }
+        
+        function renderConformiteGauge() {
+            const ctx = document.getElementById('gaugeScore');
+            if (ctx && !ctx.chart) {
+                ctx.chart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        datasets: [{
+                            data: [42, 58],
+                            backgroundColor: ['#DC3545', '#E0E0E0'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        circumference: 180,
+                        rotation: 270,
+                        cutout: '75%',
+                        plugins: { legend: { display: false }, tooltip: { enabled: false } }
+                    }
+                });
+            }
+        }
+        
+        function renderIACharts() {
+            // Gauge health score
+            const ctx1 = document.getElementById('gaugeHealth');
+            if (ctx1 && !ctx1.chart) {
+                ctx1.chart = new Chart(ctx1, {
+                    type: 'doughnut',
+                    data: {
+                        datasets: [{
+                            data: [42, 58],
+                            backgroundColor: ['#DC3545', '#E0E0E0'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        circumference: 180,
+                        rotation: 270,
+                        cutout: '75%',
+                        plugins: { legend: { display: false }, tooltip: { enabled: false } }
+                    }
+                });
+            }
+            
+            // Predictions chart
+            const ctx2 = document.getElementById('chartPredictions');
+            if (ctx2 && !ctx2.chart) {
+                ctx2.chart = new Chart(ctx2, {
+                    type: 'line',
+                    data: {
+                        labels: ['Actuel', 'Jan 2026', 'Fév 2026', 'Mar 2026'],
+                        datasets: [{
+                            label: 'Taux Facturation (%)',
+                            data: [18.5, 28.5, 35.2, 42.8],
+                            borderColor: '#F47920',
+                            backgroundColor: 'rgba(244, 121, 32, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { position: 'top' }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', () => {
+            renderOverviewCharts();
+            renderPrestationsTable();
+        });
+    </script>
+<script defer="" src="./index_files/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;9a8d7aa8cc89b7b0&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.9.1&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDriQjOJZRsaOT1vDlcVs0hryeW2l2h1AYFtBNfNrgTpC1gDTNKqFxeu3PxzhPZKdJBUU%2BWc0qD1qRVTy4XoPINEFH5qVMVZIXDhhdbi%2BDqus1eTeSxYxiaM7zeRr5uluNS7%2F52CiK0iaSFfjM7O0AmcMwoFzJASfW8JbL7yu7rBUvYTH6jyqZ%2F9WjiHdKu7ls8P7sQjAZd%2F2hydGa63ebDTGYHPMynT8ophSFzFG0%2BcdUH%2Bjvaa0xfm2gf%2BE1V%2Bx%2BuIjkfNMPCpPLvHm50OKjn406V613v6MIVpFmPXoF50FlybXXyB5kPT8NfKu45pQ7CpfVr4I%2FKfXRtHekDQjRMYtOcUOiUSTlnoQDA2ARX930AwBlEV4Bc4CwFw4KqMFaqNHyLOK89YMIIMvIpRniX9zR4ydo%2FceF1%2FsY64gxGiPa%2BFzM6TRFPj0ogLftKqMvdsTF%2F%2FRfxxbQuSTrVtKC8CMQaWsHxmC%2Bky1MVL1sZKHqcWRePyWID8ezLf%2Bbk28H9n9Wkj0lLhV3ORCfZhNy9jb%2Bd5JtFX5oRnurk%2BOaawzhiaR7TYrVY7wcif0mK8hd1FDZZON9yh5ptvxUuJv4y7WHFVHoPIwawrZV4ecaToJ";
+        window.__genspark_locale = "fr-FR";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDriQjOJZRsaOT1vDlcVs0hryeW2l2h1AYFtBNfNrgTpC1gDTNKqFxeu3PxzhPZKdJBUU+Wc0qD1qRVTy4XoPINEFH5qVMVZIXDhhdbi+Dqus1eTeSxYxiaM7zeRr5uluNS7/52CiK0iaSFfjM7O0AmcMwoFzJASfW8JbL7yu7rBUvYTH6jyqZ/9WjiHdKu7ls8P7sQjAZd/2hydGa63ebDTGYHPMynT8ophSFzFG0+cdUH+jvaa0xfm2gf+E1V+x+uIjkfNMPCpPLvHm50OKjn406V613v6MIVpFmPXoF50FlybXXyB5kPT8NfKu45pQ7CpfVr4I/KfXRtHekDQjRMYtOcUOiUSTlnoQDA2ARX930AwBlEV4Bc4CwFw4KqMFaqNHyLOK89YMIIMvIpRniX9zR4ydo/ceF1/sY64gxGiPa+FzM6TRFPj0ogLftKqMvdsTF//RfxxbQuSTrVtKC8CMQaWsHxmC+ky1MVL1sZKHqcWRePyWID8ezLf+bk28H9n9Wkj0lLhV3ORCfZhNy9jb+d5JtFX5oRnurk+OaawzhiaR7TYrVY7wcif0mK8hd1FDZZON9yh5ptvxUuJv4y7WHFVHoPIwawrZV4ecaToJ";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="./index_files/notice_dialog.js.téléchargement"></script>
+    <div class="host-lopnbnfpjmgpbppclhclehhgafnifija" style="position: relative; z-index: 2147483647;"><template shadowrootmode="open"><style data-emotion="csslopnbnfpjmgpbppclhclehhgafnifija" data-s=""></style><div><div role="tooltip" class="MuiPopper-root select-popper-root host-lopnbnfpjmgpbppclhclehhgafnifija host-lopnbnfpjmgpbppclhclehhgafnifija-popper csslopnbnfpjmgpbppclhclehhgafnifija-1onddd3" style="position: fixed; top: 0px; left: 0px; display: none;"><div class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 csslopnbnfpjmgpbppclhclehhgafnifija-trkxrt" style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"><div class="MuiBox-root csslopnbnfpjmgpbppclhclehhgafnifija-0"><div class="MuiBox-root csslopnbnfpjmgpbppclhclehhgafnifija-644370"><button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall csslopnbnfpjmgpbppclhclehhgafnifija-xz9haa" tabindex="0" type="button"><img src="chrome-extension://lopnbnfpjmgpbppclhclehhgafnifija/img/icon-38.png" style="width: 22px; height: 22px; border-radius: 4px;"></button></div></div></div></div></div><style data-emotion="csslopnbnfpjmgpbppclhclehhgafnifija-global" data-s=""></style><style data-emotion="csslopnbnfpjmgpbppclhclehhgafnifija-global" data-s=""></style></template></div></body></html>
