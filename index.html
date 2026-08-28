@@ -305,28 +305,6 @@
             gap: 0.5rem;
         }
 
-        .checklist-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .checklist-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 0.75rem;
-            background: var(--gray-light);
-            border-radius: 6px;
-            font-size: 0.875rem;
-        }
-
-        .checklist-item input[type="checkbox"] {
-            width: auto;
-            accent-color: var(--ansut-orange);
-        }
-
         .fiche-preview {
             background: white;
             border-radius: 12px;
@@ -3168,49 +3146,6 @@
                     </div>
                 </div>
 
-                <div class="conf-card info" style="margin-bottom: 1.5rem;">
-                    <h3><i class="fas fa-shield-alt"></i> Volet Conformité</h3>
-                    <div class="filters-grid">
-                        <div class="filter-item">
-                            <label for="fpConformite">Statut de Conformité</label>
-                            <select id="fpConformite" onchange="updateConformiteScore()">
-                                <option value="conforme">🟢 Conforme</option>
-                                <option value="verifier" selected>🟡 À Vérifier</option>
-                                <option value="non-conforme">🔴 Non Conforme</option>
-                            </select>
-                        </div>
-                        <div class="filter-item">
-                            <label for="fpTauxPhysique">Taux d'Exécution Physique (%)</label>
-                            <input type="number" id="fpTauxPhysique" min="0" max="100" value="0">
-                        </div>
-                        <div class="filter-item">
-                            <label for="fpTauxFinancier">Taux d'Exécution Financière (%)</label>
-                            <input type="number" id="fpTauxFinancier" min="0" max="100" value="0">
-                        </div>
-                    </div>
-
-                    <label style="display: block; font-size: 0.875rem; font-weight: 600; color: var(--ansut-blue); margin-bottom: 0.5rem;">
-                        Pièces Justificatives Fournies
-                    </label>
-                    <div class="checklist-grid">
-                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Demande d'Achat (DA)</label>
-                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Bon de Commande (BC)</label>
-                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Contrat / Marché signé</label>
-                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> PV de Réception</label>
-                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Facture</label>
-                        <label class="checklist-item"><input type="checkbox" onchange="updateConformiteScore()"> Justificatif de Paiement</label>
-                    </div>
-
-                    <div class="progress-bar">
-                        <div class="progress-fill high" id="conformiteProgressFill" style="width: 0%; background: var(--gray-medium);">0%</div>
-                    </div>
-
-                    <div class="filter-item" style="margin-top: 1rem;">
-                        <label for="fpObservations">Observations / Non-Conformités Relevées</label>
-                        <textarea id="fpObservations" placeholder="Signaler ici tout écart, pièce manquante ou anomalie constatée..."></textarea>
-                    </div>
-                </div>
-
                 <div class="filters-actions">
                     <button type="button" class="btn btn-light" onclick="resetFicheProjet()">
                         <i class="fas fa-redo"></i> Réinitialiser
@@ -3456,22 +3391,9 @@
             document.getElementById('previewStatut').textContent = statut;
         }
 
-        function updateConformiteScore() {
-            const checkboxes = document.querySelectorAll('#tab-ficheprojet .checklist-item input[type="checkbox"]');
-            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
-            const score = Math.round((checked / checkboxes.length) * 100);
-
-            const fill = document.getElementById('conformiteProgressFill');
-            fill.style.width = score + '%';
-            fill.textContent = score + '%';
-            fill.className = 'progress-fill ' + (score >= 80 ? 'high' : score >= 40 ? 'medium' : 'low');
-            fill.style.background = score >= 80 ? 'var(--success)' : score >= 40 ? 'var(--warning)' : 'var(--danger)';
-        }
-
         function resetFicheProjet() {
             document.getElementById('formFicheProjet').reset();
             updateFichePreview();
-            updateConformiteScore();
         }
 
         function saveFicheProjet(event) {
