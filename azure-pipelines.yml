@@ -1,0 +1,48 @@
+# CI ANSUT — Azure Pipelines (DevOps-ANSUT / PASS-Patrick-Dev), pipeline ansut-erpcontrol-quality.
+# Modèle : mission-maestro/azure-pipelines.yml (maestro-quality, n° 44).
+# Seules les étapes réellement présentes dans webapp/package.json sont jouées (pas de script de test à ce jour).
+trigger:
+  branches:
+    include:
+      - main
+pr:
+  branches:
+    include:
+      - main
+
+name: ansut-erpcontrol-quality-$(Date:yyyyMMdd)$(Rev:.r)
+
+pool:
+  vmImage: ubuntu-22.04
+
+variables:
+  CI: 'true'
+
+jobs:
+  - job: quality
+    displayName: 'Install, lint, TypeScript, build (webapp)'
+    timeoutInMinutes: 20
+    steps:
+      - checkout: self
+        clean: true
+
+      - task: NodeTool@0
+        displayName: 'Node.js 22'
+        inputs:
+          versionSpec: '22.x'
+
+      - bash: npm ci --no-audit --no-fund
+        displayName: 'Install locked dependencies (npm ci)'
+        workingDirectory: webapp
+
+      - bash: npm run lint
+        displayName: 'Lint (oxlint)'
+        workingDirectory: webapp
+
+      - bash: npx tsc -b
+        displayName: 'TypeScript (tsc -b)'
+        workingDirectory: webapp
+
+      - bash: npm run build
+        displayName: 'Production build'
+        workingDirectory: webapp
